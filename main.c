@@ -60,10 +60,10 @@ int main(void)
 	int middleY = (int)(SCREEN_HEIGHT / 2);
 
 	cells[middleY][middleX] = 1;
-	cells[middleY][middleX + 1] = 1;
-	cells[middleY][middleX + 2] = 1;
 	cells[middleY - 1][middleX] = 1;
+	cells[middleY - 1][middleX - 1] = 1;
 	cells[middleY + 1][middleX] = 1;
+	cells[middleY][middleX + 1] = 1;
 
 	for (int i = 0; i < SCREEN_HEIGHT; i++)
 	{
