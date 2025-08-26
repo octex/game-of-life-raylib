@@ -48,18 +48,10 @@ int main(void)
 	int middleY = (int)(SCREEN_HEIGHT / 2);
 
 	cells[middleY][middleX] = 1;
-	cells[middleY - 1][middleX] = 1;
-	cells[middleY - 1][middleX - 1] = 1;
 	cells[middleY + 1][middleX] = 1;
-	cells[middleY + 10][middleX] = 1;
-	cells[middleY + 10][middleX + 1] = 1;
-	cells[middleY + 10][middleX + 3] = 1;
-	cells[middleY + 10][middleX + 4] = 1;
-	cells[middleY + 11][middleX + 4] = 1;
-	cells[middleY + 12][middleX + 4] = 1;
-	cells[middleY + 13][middleX + 4] = 1;
-	cells[middleY + 14][middleX + 4] = 1;
-	cells[middleY][middleX + 1] = 1;
+	cells[middleY + 1][middleX + 1] = 1;
+	cells[middleY - 1][middleX] = 1;
+	cells[middleY][middleX - 1] = 1;
 
 	for (int i = 0; i < SCREEN_HEIGHT; i++)
 	{
@@ -86,11 +78,28 @@ int main(void)
 				{
 					for (int x = -1; x < 2; x++)
 					{
-						if ((x == 0 && y == 0) || i == 0 || j == 0 || i == SCREEN_HEIGHT - 1 || j == SCREEN_WIDTH - 1)
+						if (x == 0 && y == 0)
 						{
 							continue;
 						}
-						if (cells[i + y][j + x] == 1)
+						int newi = i + y;
+						int newj = j + x;
+						
+						if (newi < 0) {
+							newi = SCREEN_HEIGHT - 1;
+						}
+						else if (newi > SCREEN_HEIGHT - 1) {
+							newi = 0;
+						}
+
+						if (newj < 0) {
+							newj = SCREEN_WIDTH - 1;
+						}
+						else if (newj > SCREEN_WIDTH - 1) {
+							newj = 0;
+						}
+
+						if (cells[newi][newj] == 1)
 						{
 							aliveNeighbours++;
 						}
@@ -137,7 +146,6 @@ int main(void)
 					}
 				}
 			}
-	    //DrawPixel(0, 0, WHITE);
 
         EndDrawing();
         //----------------------------------------------------------------------------------
