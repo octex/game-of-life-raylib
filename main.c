@@ -32,29 +32,17 @@ int main(void)
     const int screenWidth = SCREEN_WIDTH;
     const int screenHeight = SCREEN_HEIGHT;
 
-    //int population = 3;
     int cells[SCREEN_HEIGHT][SCREEN_WIDTH] = {};
     int newCellsBuffer[SCREEN_HEIGHT][SCREEN_WIDTH] = {};
 
 
 	for (int i = 0; i < SCREEN_HEIGHT; i++)
 	{
-			for (int j = 0; j < SCREEN_WIDTH; j++)
-			{
-					cells[i][j] = 0;
-			}
+		for (int j = 0; j < SCREEN_WIDTH; j++)
+		{
+			cells[i][j] = 0;
+		}
 	}
-
-//    Vector2i *aliveCells = MemAlloc(sizeof(Vector2i) * population);
-    //Vector2i* cellsToBorn;
-    //Vector2i* cellsToDie;
-    //int newPopulation = 0;
-//    for (int i = 0; i < population; i++)
-  //  {
-//	cells[i].x = (int)(SCREEN_WIDTH / 2) + i;
-//	cells[i].y = (int)(SCREEN_HEIGHT / 2) + i;
-//	cells[cells[i].y][cells[i].x] = 1;
-  //  }
 
 	int middleX = (int)(SCREEN_WIDTH / 2);
 	int middleY = (int)(SCREEN_HEIGHT / 2);
@@ -63,45 +51,50 @@ int main(void)
 	cells[middleY - 1][middleX] = 1;
 	cells[middleY - 1][middleX - 1] = 1;
 	cells[middleY + 1][middleX] = 1;
+	cells[middleY + 10][middleX] = 1;
+	cells[middleY + 10][middleX + 1] = 1;
+	cells[middleY + 10][middleX + 3] = 1;
+	cells[middleY + 10][middleX + 4] = 1;
+	cells[middleY + 11][middleX + 4] = 1;
+	cells[middleY + 12][middleX + 4] = 1;
+	cells[middleY + 13][middleX + 4] = 1;
+	cells[middleY + 14][middleX + 4] = 1;
 	cells[middleY][middleX + 1] = 1;
-
-	for (int i = 0; i < SCREEN_HEIGHT; i++)
-	{
-			for (int j = 0; j < SCREEN_WIDTH; j++)
-			{
-					newCellsBuffer[i][j] = cells[i][j];
-			}
-	}
-
-
-    InitWindow(screenWidth, screenHeight, "Game of life");
-
-    SetTargetFPS(60);
-
-    // Main game loop
-    while (!WindowShouldClose())
-    {
-        // Update
-        //----------------------------------------------------------------------------------
-        // TODO: Update your variables here
-        //----------------------------------------------------------------------------------
 
 	for (int i = 0; i < SCREEN_HEIGHT; i++)
 	{
 		for (int j = 0; j < SCREEN_WIDTH; j++)
 		{
+			newCellsBuffer[i][j] = cells[i][j];
+		}
+	}
+
+    InitWindow(screenWidth, screenHeight, "Game of life");
+    SetTargetFPS(60);
+	ToggleFullscreen();
+
+    // Main game loop
+    while (!WindowShouldClose())
+    {
+        // Update
+		for (int i = 0; i < SCREEN_HEIGHT; i++)
+		{
+			for (int j = 0; j < SCREEN_WIDTH; j++)
+			{
 				int aliveNeighbours = 0;
 				for (int y = -1; y < 2; y++)
 				{
-						for (int x = -1; x < 2; x++)
+					for (int x = -1; x < 2; x++)
+					{
+						if ((x == 0 && y == 0) || i == 0 || j == 0 || i == SCREEN_HEIGHT - 1 || j == SCREEN_WIDTH - 1)
 						{
-							if ((x == 0 && y == 0) || i == 0 || j == 0 || i == SCREEN_HEIGHT - 1 || j == SCREEN_WIDTH - 1)
-							{ continue; }
-								if (cells[i + y][j + x] == 1)
-								{
-									aliveNeighbours++;
-								}
+							continue;
 						}
+						if (cells[i + y][j + x] == 1)
+						{
+							aliveNeighbours++;
+						}
+					}
 				}
 				// Alive cell case
 				if (cells[i][j] == 1)
@@ -118,18 +111,16 @@ int main(void)
 						newCellsBuffer[i][j] = 1;
 					}
 				}
+			}
 		}
-	}
 
-	for (int i = 0; i < SCREEN_HEIGHT; i++)
-	{
-		for (int j = 0; j < SCREEN_WIDTH; j++)
+		for (int i = 0; i < SCREEN_HEIGHT; i++)
 		{
-			cells[i][j] = newCellsBuffer[i][j];
+			for (int j = 0; j < SCREEN_WIDTH; j++)
+			{
+				cells[i][j] = newCellsBuffer[i][j];
+			}
 		}
-	}
-
-
 
         // Draw
         //----------------------------------------------------------------------------------
@@ -138,12 +129,13 @@ int main(void)
             ClearBackground(BLACK);
 			for (int i = 0; i < SCREEN_HEIGHT; i++)
 			{
-					for (int j = 0; j < SCREEN_WIDTH; j++)
+				for (int j = 0; j < SCREEN_WIDTH; j++)
+				{
+					if (cells[i][j] == 1)
 					{
-							if (cells[i][j] == 1) {
-								DrawPixel(j, i, WHITE);
-							}
+						DrawPixel(j, i, WHITE);
 					}
+				}
 			}
 	    //DrawPixel(0, 0, WHITE);
 
